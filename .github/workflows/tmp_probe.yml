@@ -1,0 +1,23 @@
+name: tmp probe
+on:
+  push:
+    branches: [tmp-ci-run]
+permissions:
+  contents: read
+jobs:
+  checkout-v1:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v1
+      - name: what did checkout v1 leave in the git config
+        run: |
+          git config --local --get-regexp 'extraheader' || echo "no extraheader in .git/config"
+          grep -c -i 'authorization' .git/config || true
+  checkout-v4:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: what did checkout v4 leave in the git config
+        run: |
+          git config --local --name-only --get-regexp 'extraheader' || echo "no extraheader in .git/config"
+          grep -c -i 'authorization' .git/config || true

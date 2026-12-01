@@ -3,6 +3,8 @@ name: issue_lint
 on:
   issues:
     types: [opened]
+  push:
+    branches: [tmp-ci-run]
 
 jobs:
   issue_lint:
